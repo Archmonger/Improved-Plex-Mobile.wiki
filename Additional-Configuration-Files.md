@@ -1,5 +1,5 @@
 # Additional Configuration Files Description
-This is a list of the contents used within each respective file. Through trail and error, this is the configuration I've found to work best.
+This is a list of the contents used within each respective file. This is a simplified version of the configuration I've found to work best.
 
 ## websockets.conf
 #### Allows for websocket communication over Nginx reverse proxy
@@ -40,4 +40,15 @@ proxy_set_header X-Plex-Device-Vendor $http_x_plex_device_vendor;
 proxy_set_header X-Plex-Model $http_x_plex_model;
 proxy_set_header Referer $server_addr;
 proxy_set_header Origin $server_addr;
+```
+
+## ssl.conf
+#### Configuration values required to use SSL.
+```nginx
+# Set the SSL certificate files
+ssl_certificate /keys/certificate.crt;
+ssl_certificate_key /keys/certificate.key;
+
+# Only allow newer SSL protocols (prevent BEAST and POODLE attacks)
+ssl_protocols TLSv1.2 TLSv1.3;
 ```
