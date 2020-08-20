@@ -50,6 +50,14 @@ http {
     gzip_types text/plain text/css text/xml application/xml text/javascript application/x-javascript image/svg+xml;
     gzip_disable "MSIE [1-6]\.";
 
+    # Redirect to force encrypted traffic
+    server {
+        listen 80 http2 default_server;
+        listen [::]:80 default_server;
+        server_name _;
+        return 301 https://$host$request_uri;
+    }
+
     # Configure the server to forward Plex to plex.myserver.com
     server {
         # Set plex.myserver.com to listen on port 443 for SSL traffic
