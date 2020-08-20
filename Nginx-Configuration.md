@@ -60,11 +60,11 @@ http {
 
     # Configure the server to forward Plex to plex.myserver.com
     server {
-        # Set plex.myserver.com to listen on port 443 for SSL traffic
+        # Set myserver.com to listen on port 443 for SSL traffic
         listen 443 ssl http2;
         include ssl.conf;
         #      <<<<<< EDIT THIS LINE >>>>>>
-        server_name plex.myserver.com;
+        server_name myserver.com;
 
         location / {
             include websockets.conf;
