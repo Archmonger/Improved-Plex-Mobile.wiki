@@ -60,7 +60,7 @@ http {
 
     # Configure the server to forward Plex to plex.myserver.com
     server {
-        # Set myserver.com to listen on port 443 for SSL traffic
+        # Configure Nginx myserver.com. Use SSL traffic.
         listen 443 ssl http2;
         include ssl.conf;
         #      <<<<<< EDIT THIS LINE >>>>>>
