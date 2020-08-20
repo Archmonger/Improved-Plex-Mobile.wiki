@@ -1,5 +1,5 @@
 # Main Nginx configuration File
-#### Simplified nginx.conf file with SSL and slight performance optimizations
+#### Simplified nginx.conf file with SSL and slight performance optimizations. Pay attention to _<<<<<< EDIT THIS LINE >>>>>>_ markers.
 ```nginx
 # Name of the user account Nginx runs as
 user abc;
@@ -55,6 +55,7 @@ http {
         # Set plex.myserver.com to listen on port 443 for SSL traffic
         listen 443 ssl http2;
         include ssl.conf;
+        #      <<<<<< EDIT THIS LINE >>>>>>
         server_name plex.myserver.com;
 
         location / {
@@ -74,6 +75,7 @@ http {
             sub_filter_once on;
 
             # Reverse proxy your Plex server's internal IP address
+            #          <<<<<< EDIT THIS LINE >>>>>>
             proxy_pass https://192.168.1.200:32400/;
         }
 
