@@ -1,5 +1,6 @@
 # Main Nginx configuration File
-#### Simplified nginx.conf file with SSL and slight performance optimizations. Pay attention to _<<<<<< EDIT THIS LINE >>>>>>_ markers.
+_DISCLAIMER: In order to maintain this project through Plex updates, our sample connfiguration file injects CSS and Javascript directly from this repository. If you do not feel comfortable trusting this repository to not contain malicious changes, you have several options. For example, you can fork this repository, enable Github Pages, and change the subfilter links to your fork. Alternatively, you can selfhost our files on your webserver._
+#### Simplified nginx.conf file with SSL and slight performance optimizations. Pay attention to _EDIT THIS LINE_ markers.
 ```nginx
 # Name of the user account Nginx runs as
 user abc;
