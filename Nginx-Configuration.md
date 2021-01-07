@@ -1,13 +1,15 @@
 # Main Nginx configuration File
-#### Simplified nginx.conf file with SSL and slight performance optimizations. Pay attention to _EDIT THIS LINE_ markers.
+#### Simplified nginx.conf file with SSL and slight performance optimizations. Pay attention to _EDIT THIS LINE_ markers. Also, file paths may be different.
 ```nginx
 # Name of the user account Nginx runs as
+#      <<<<<< EDIT THIS LINE >>>>>>
 user abc;
 
 # Automatically create one worker per CPU core
 worker_processes auto;
 
 # Create a file that contains the process ID
+#      <<<<<< EDIT THIS LINE IF NOT USING LINUX >>>>>>
 pid /run/nginx.pid;
 include /etc/nginx/modules/*.conf;
 
@@ -35,10 +37,12 @@ http {
     tcp_nodelay on;
 
     # Setting up content types
+    #      <<<<<< EDIT THIS LINE IF NOT USING LINUX >>>>>>
     include /etc/nginx/mime.types;
     default_type application/octet-stream;
 
     # Create log files
+    #      <<<<<< EDIT THIS LINE IF NOT USING LINUX >>>>>>
     access_log /config/log/nginx/access.log;
     error_log /config/log/nginx/error.log;
 
@@ -58,11 +62,12 @@ http {
         return 301 https://$host$request_uri;
     }
 
-    # Configure the server to forward Plex to plex.myserver.com
+    # Configure the server to forward Plex to myserver.com
     server {
-        # Configure Nginx myserver.com. Use SSL traffic.
+        # Use SSL traffic.
         listen 443 ssl http2;
         include ssl.conf;
+
         #      <<<<<< EDIT THIS LINE >>>>>>
         server_name myserver.com;
 
@@ -70,11 +75,6 @@ http {
             include websockets.conf;
             include reverse_proxy.conf;
             include plex_headers.conf;
-
-            # Fixes a bug where you get permission issues when accessing the web dashboard
-            if ($http_x_plex_device_name = '') {
-                rewrite ^/$ https://$http_host/web/index.html;
-            }
 
             # Add Improved Plex Mobile to all web requests
             proxy_set_header Accept-Encoding "";
