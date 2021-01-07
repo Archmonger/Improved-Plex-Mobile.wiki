@@ -121,8 +121,8 @@ proxy_redirect http:// $scheme://;
 ```nginx
 # Set the SSL certificate files
 # You'll need to obtain Origin Server certificates, such as from Let's Encrypt or Cloudflare
-ssl_certificate /keys/certificate.crt;
-ssl_certificate_key /keys/certificate.key;
+ssl_certificate keys/certificate.crt;
+ssl_certificate_key keys/certificate.key;
 
 # Only allow newer SSL protocols (prevent BEAST and POODLE attacks)
 ssl_protocols TLSv1.2 TLSv1.3;
