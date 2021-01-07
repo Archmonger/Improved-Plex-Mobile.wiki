@@ -145,4 +145,14 @@ ssl_certificate_key /keys/certificate.key;
 
 # Only allow newer SSL protocols (prevent BEAST and POODLE attacks)
 ssl_protocols TLSv1.2 TLSv1.3;
+
+# Cipher-list for Perfect Forward Secrecy.
+ssl_ciphers "EECDH+AESGCM:EDH+AESGCM:AES256+EECDH:AES256+EDH+AESGCM:EDH+AESGCM:AES256+EECDH:AES256+EDH";
+ssl_ecdh_curve secp384r1;
+
+# Cache SSL sessions
+ssl_session_cache shared:SSL:10m;
+
+# Nginx does not rotate the session ticket key, so it's best disabled.
+ssl_session_tickets off;
 ```
