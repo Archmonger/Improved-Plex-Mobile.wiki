@@ -2,14 +2,14 @@
 #### Simplified nginx.conf file with SSL and slight performance optimizations. Pay attention to the `<<<<<< HINT >>>>>>` markers. Also, some file paths may be different depending on operating system.
 ```nginx
 # Name of the user account Nginx runs as
-#      <<<<<< EDIT THIS LINE >>>>>>
+#      <<<<<< Edit this line to a valid username, or "nobody" >>>>>>
 user abc;
 
 # Automatically create one worker per CPU core
 worker_processes auto;
 
 # Create a file that contains the process ID
-#      <<<<<< EDIT THIS LINE IF NOT USING LINUX >>>>>>
+#      <<<<<< You can delete these two lines if not using Linux >>>>>>
 pid /run/nginx.pid;
 include /etc/nginx/modules/*.conf;
 
@@ -37,7 +37,7 @@ http {
     tcp_nodelay on;
 
     # Setting up content types
-    #      <<<<<< EDIT THIS LINE IF NOT USING LINUX TO POINT TO THE mime.types FILE >>>>>>
+    #      <<<<<< If not using edit this line to point to the mime.types file contained within Nginx's folders >>>>>>
     include /etc/nginx/mime.types;
     default_type application/octet-stream;
 
@@ -67,7 +67,7 @@ http {
         listen 443 ssl http2;
         include ssl.conf;
 
-        #      <<<<<< EDIT THIS LINE >>>>>>
+        #      <<<<<< Edit this line to contain your domain name >>>>>>
         server_name myserver.com;
 
         location / {
@@ -80,7 +80,7 @@ http {
             sub_filter_once on;
 
             # Reverse proxy your Plex server's internal IP address
-            #          <<<<<< EDIT THIS LINE >>>>>>
+            #          <<<<<< Edit this line to have your Plex server's LAN address >>>>>>
             proxy_pass https://192.168.1.200:32400/;
         }
 
