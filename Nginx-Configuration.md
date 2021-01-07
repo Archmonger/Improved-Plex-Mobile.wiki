@@ -1,5 +1,5 @@
 # Main Nginx configuration File
-#### Simplified nginx.conf file with SSL and slight performance optimizations. Pay attention to _EDIT THIS LINE_ markers. Also, file paths may be different.
+#### Simplified nginx.conf file with SSL and slight performance optimizations. Pay attention to the `<<<<<< HINT >>>>>>` markers. Also, some file paths may be different depending on operating system.
 ```nginx
 # Name of the user account Nginx runs as
 #      <<<<<< EDIT THIS LINE >>>>>>
@@ -37,14 +37,13 @@ http {
     tcp_nodelay on;
 
     # Setting up content types
-    #      <<<<<< EDIT THIS LINE IF NOT USING LINUX >>>>>>
+    #      <<<<<< EDIT THIS LINE IF NOT USING LINUX TO POINT TO THE mime.types FILE >>>>>>
     include /etc/nginx/mime.types;
     default_type application/octet-stream;
 
     # Create log files
-    #      <<<<<< EDIT THIS LINE IF NOT USING LINUX >>>>>>
-    access_log /config/log/nginx/access.log;
-    error_log /config/log/nginx/error.log;
+    access_log access.log;
+    error_log error.log;
 
     # Data Compression
     gzip on;
@@ -120,7 +119,7 @@ proxy_redirect http:// $scheme://;
 #### Configuration values required to use SSL.
 ```nginx
 # Set the SSL certificate files
-# You'll need to obtain Origin Server certificates, such as from Let's Encrypt or Cloudflare
+#      <<<<<< You'll need to obtain Origin Server certificates, such as from Let's Encrypt or Cloudflare >>>>>>
 ssl_certificate keys/certificate.crt;
 ssl_certificate_key keys/certificate.key;
 
