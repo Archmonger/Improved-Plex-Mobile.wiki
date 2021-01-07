@@ -28,11 +28,8 @@ http {
     # Time to wait until a zombied connection is killed
     keepalive_timeout 65;
 
-    # Increases the size of the hash table
-    types_hash_max_size 2048;
-    proxy_headers_hash_bucket_size 512;
-
     # Linux/FreeBSD speed optimizations
+    #      <<<<<< You can delete these two lines if not using Linux >>>>>>
     tcp_nopush on;
     tcp_nodelay on;
 
